@@ -2,7 +2,7 @@
 
 Tkinter GUI app that fetches and displays random Ron Swanson quotes from the public REST API.
 
-Click a photo of Ron Swanson and a fresh quote appears on the canvas. For example, clicking once might show *"Fishing relaxes me. It's like yoga, except I still get to kill something."* and clicking again swaps it for *"Give me all the bacon and eggs you have."* Each click fires a live GET request to the Ron Swanson Quotes API and updates the canvas text in place.
+Click a photo of Ron Swanson and a fresh quote appears on the canvas. For example, clicking once might show _"Fishing relaxes me. It's like yoga, except I still get to kill something."_ and clicking again swaps it for _"Give me all the bacon and eggs you have."_ Each click fires a live GET request to the Ron Swanson Quotes API and updates the canvas text in place.
 
 Two builds are included. The **original** build is a verbatim transcription of the course exercise — a single-file tkinter script that exactly matches what the course produces. The **advanced** build refactors the app into a `QuoteApp` class with all magic values extracted to `config.py`, making the structure easier to extend and reason about.
 
@@ -40,13 +40,13 @@ python menu.py
 
 ## 2. Builds comparison
 
-| Feature | Original | Advanced |
-|---|---|---|
-| Entry point | `original/main.py` | `advanced/main.py` |
-| Structure | Single script | `QuoteApp` class + `config.py` |
-| Constants | Inline | Centralised in `config.py` |
-| Asset paths | Fixed via `Path(__file__)` | Fixed via `Path(__file__)` |
-| Logic | Procedural | Object-oriented |
+| Feature     | Original                   | Advanced                       |
+| ----------- | -------------------------- | ------------------------------ |
+| Entry point | `original/main.py`         | `advanced/main.py`             |
+| Structure   | Single script              | `QuoteApp` class + `config.py` |
+| Constants   | Inline                     | Centralised in `config.py`     |
+| Asset paths | Fixed via `Path(__file__)` | Fixed via `Path(__file__)`     |
+| Logic       | Procedural                 | Object-oriented                |
 
 ---
 
@@ -59,11 +59,23 @@ python menu.py
 ```
 
 ```
- ____  ___  _   _   ______        __    _    _   _____  ___  _   _
-|  _ \/ _ \| \ | | / ___\ \      / /_ _| |  | | / ____/ _ \| \ | |
-...
+,-.----.                                  .--.--.
+\    /  \                                /  /    '.
+;   :    \   ,---.        ,---,         |  :  /`. /          .---.                  ,---,              ,---.        ,---,
+|   | .\ :  '   ,'\   ,-+-. /  |        ;  |  |--`          /. ./|              ,-+-. /  | .--.--.    '   ,'\   ,-+-. /  |
+.   : |: | /   /   | ,--.'|'   |        |  :  ;_         .-'-. ' |  ,--.--.    ,--.'|'   |/  /    '  /   /   | ,--.'|'   |
+|   |  \ :.   ; ,. :|   |  ,"' |         \  \    `.     /___/ \: | /       \  |   |  ,"' |  :  /`./ .   ; ,. :|   |  ,"' |
+|   : .  /'   | |: :|   | /  | |          `----.   \ .-'.. '   ' ..--.  .-. | |   | /  | |  :  ;_   '   | |: :|   | /  | |
+;   | |  \'   | .; :|   | |  | |          __ \  \  |/___/ \:     ' \__\/: . . |   | |  | |\  \    `.'   | .; :|   | |  | |
+|   | ;\  \   :    ||   | |  |/          /  /`--'  /.   \  ' .\    ," .--.; | |   | |  |/  `----.   \   :    ||   | |  |/
+:   ' | \.'\   \  / |   | |--'          '--'.     /  \   \   ' \ |/  /  ,.  | |   | |--'  /  /`--'  /\   \  / |   | |--'
+:   : :-'   `----'  |   |/                `--'---'    \   \  |--";  :   .'   \|   |/     '--'.     /  `----'  |   |/
+|   |.'             '---'                              \   \ |   |  ,     .-./'---'        `--'---'           '---'
+`---'                                                   '---"     `--`---'
 
-Ron Swanson Quotes App
+                   Q U O T E S   A P P  —  D a y  3 3
+          "Give me all the bacon and eggs you have."  — R. Swanson
+
 ────────────────────────────────────────
 1. Original  — course build (single file)
 2. Advanced  — refactored with QuoteApp class
@@ -99,12 +111,14 @@ canvas.itemconfig() → update text on screen
 ## 5. Features
 
 **Both builds**
+
 - Live quote fetch on every button click
 - Canvas background image with overlaid text
 - Ron Swanson photo as a clickable button
 - Graceful fallback if background image is missing
 
 **Advanced only**
+
 - All UI constants extracted to `config.py`
 - Logic encapsulated in `QuoteApp` class
 - Asset path resolution via `Path(__file__)` (no working-directory dependency)
@@ -162,11 +176,11 @@ ron-swanson-quotes/
 
 ### `advanced/main.py` — `QuoteApp`
 
-| Method | Returns | Description |
-|---|---|---|
-| `__init__()` | `None` | Builds the tkinter window, canvas, background, quote text item, and button |
-| `get_quote()` | `None` | GETs the API, parses JSON, updates the canvas text item |
-| `run()` | `None` | Enters the tkinter event loop (`mainloop()`) |
+| Method        | Returns | Description                                                                |
+| ------------- | ------- | -------------------------------------------------------------------------- |
+| `__init__()`  | `None`  | Builds the tkinter window, canvas, background, quote text item, and button |
+| `get_quote()` | `None`  | GETs the API, parses JSON, updates the canvas text item                    |
+| `run()`       | `None`  | Enters the tkinter event loop (`mainloop()`)                               |
 
 ---
 
@@ -174,19 +188,19 @@ ron-swanson-quotes/
 
 All constants live in `advanced/config.py`.
 
-| Constant | Default | Description |
-|---|---|---|
-| `RON_API` | `https://ron-swanson-quotes.herokuapp.com/v2/quotes` | Quote API endpoint |
-| `REQUEST_TIMEOUT` | `10` | HTTP request timeout in seconds |
-| `WINDOW_TITLE` | `"Ron Swanson Says..."` | Tkinter window title |
-| `WINDOW_PADX` | `50` | Horizontal window padding (px) |
-| `WINDOW_PADY` | `50` | Vertical window padding (px) |
-| `CANVAS_WIDTH` | `300` | Canvas width in pixels |
-| `CANVAS_HEIGHT` | `414` | Canvas height in pixels |
-| `QUOTE_FONT` | `("Arial", 22, "bold")` | Font tuple for the canvas text item |
-| `QUOTE_FILL` | `"white"` | Text colour |
-| `QUOTE_WRAP` | `250` | Text wrap width in pixels |
-| `QUOTE_PLACEHOLDER` | `"Click Ron for a quote"` | Initial canvas text before first fetch |
+| Constant            | Default                                              | Description                            |
+| ------------------- | ---------------------------------------------------- | -------------------------------------- |
+| `RON_API`           | `https://ron-swanson-quotes.herokuapp.com/v2/quotes` | Quote API endpoint                     |
+| `REQUEST_TIMEOUT`   | `10`                                                 | HTTP request timeout in seconds        |
+| `WINDOW_TITLE`      | `"Ron Swanson Says..."`                              | Tkinter window title                   |
+| `WINDOW_PADX`       | `50`                                                 | Horizontal window padding (px)         |
+| `WINDOW_PADY`       | `50`                                                 | Vertical window padding (px)           |
+| `CANVAS_WIDTH`      | `300`                                                | Canvas width in pixels                 |
+| `CANVAS_HEIGHT`     | `414`                                                | Canvas height in pixels                |
+| `QUOTE_FONT`        | `("Arial", 22, "bold")`                              | Font tuple for the canvas text item    |
+| `QUOTE_FILL`        | `"white"`                                            | Text colour                            |
+| `QUOTE_WRAP`        | `250`                                                | Text wrap width in pixels              |
+| `QUOTE_PLACEHOLDER` | `"Click Ron for a quote"`                            | Initial canvas text before first fetch |
 
 ---
 
@@ -221,10 +235,10 @@ The exercise introduces making live API calls from a desktop GUI — connecting 
 
 ## 12. Dependencies
 
-| Module | Used in | Purpose |
-|---|---|---|
-| `requests` | `original/main.py`, `advanced/main.py` | HTTP GET to the Ron Swanson Quotes API |
-| `tkinter` | `original/main.py`, `advanced/main.py` | Desktop GUI (window, canvas, button) |
-| `pathlib.Path` | All Python files | Resolve asset and module paths portably |
-| `subprocess` | `menu.py` | Launch build scripts as child processes |
-| `os`, `sys` | `menu.py` | Cross-platform clear command, Python executable path |
+| Module         | Used in                                | Purpose                                              |
+| -------------- | -------------------------------------- | ---------------------------------------------------- |
+| `requests`     | `original/main.py`, `advanced/main.py` | HTTP GET to the Ron Swanson Quotes API               |
+| `tkinter`      | `original/main.py`, `advanced/main.py` | Desktop GUI (window, canvas, button)                 |
+| `pathlib.Path` | All Python files                       | Resolve asset and module paths portably              |
+| `subprocess`   | `menu.py`                              | Launch build scripts as child processes              |
+| `os`, `sys`    | `menu.py`                              | Cross-platform clear command, Python executable path |
