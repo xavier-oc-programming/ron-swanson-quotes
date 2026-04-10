@@ -1,0 +1,5 @@
+requests>=2.28.0
+
+# Python 3.8+ required
+# tkinter is included in the Python standard library (no pip install needed)
+# On some Linux systems: sudo apt-get install python3-tk
